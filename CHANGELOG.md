@@ -4,6 +4,44 @@ All notable changes to CaseStep are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/), and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.1] — 2026-12-11
+
+### Mobile sign-in fix and site audit
+
+- **Sign-in / sign-up panel went off-screen on phones (reported).**
+  `components/AuthWidget.tsx` positioned the panel `absolute right-0 w-72`
+  against the Sign-in button, which is centred in the mobile menu, so the
+  panel extended ~140px past the left edge. Also, the sticky header's
+  `backdrop-blur` makes it the containing block for `fixed` children, so the
+  click-away overlay was trapped inside the header. The panel now renders
+  into `<body>` via a portal: below `xl` (where the collapsible menu is used)
+  it's a centred sheet with 16px side gutters, bounded to the viewport height
+  (scrolls if needed) over a dimmed backdrop; at `xl+` it's a dropdown aligned
+  to the Sign-in button. Adds Escape-to-close, `role="dialog"`/`aria-modal`,
+  and `aria-expanded` on the trigger. Verified at 360px, 390px and 1440px.
+- **iOS input zoom.** Several forms (case-library filters, OSCE feedback,
+  expert review, contact, reset password, sign-in) used 14px text in fields;
+  iOS Safari auto-zooms on focus below 16px and doesn't zoom back. A scoped
+  rule in `app/globals.css` sets text fields/selects/textareas to 16px on
+  screens under 768px only; desktop typography is unchanged.
+- **OSCE videos.** The BP-measurement, antenatal danger-sign, and diabetic
+  foot-screening stations reuse the same reviewed videos already embedded in
+  the matching cases, replacing their "clinical video to follow institutional
+  approval" placeholders (`data/media.ts`, `osceVideos`). The growth-chart
+  OSPE station keeps its placeholder — no approved video exists for it yet.
+- **Copy.** Faculty dashboard banner no longer says "for FAIMER
+  demonstration" (consistent with the founder-led framing); the visible
+  "Chart placeholder — … can render here" developer notes on both dashboards
+  are reworded as plain "will appear once real data is collected" notes; the
+  Contact credential badge and `data/site.ts` now read "Students’ Welfare",
+  matching the rest of the site.
+- **Tooling.** `scripts/verify.mjs` hard-coded a Chromium build path that no
+  longer exists in this environment; it now uses `CHROMIUM_PATH` or the
+  pre-installed browser if present, else Playwright's own.
+- **Audit results (no change needed):** all 21 pages crawled at 390px — no
+  broken internal links or images, every image has `alt`, one `<h1>` per
+  page, no horizontal overflow at 360/390px, zero console errors.
+
 ## [1.12.0] — 2026-07-29
 
 ### Environmental/Occupational Health case: investigations-step image

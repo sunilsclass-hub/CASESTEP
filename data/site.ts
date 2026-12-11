@@ -34,7 +34,7 @@ export const principalInvestigator: TeamMember = {
   name: 'Dr. D. Sunil Kumar',
   role: 'Founder & Academic Lead',
   detail:
-    'MBBS, MD (Community Medicine), PhD, MBA (Healthcare Management). Dean (Student’s Welfare) · Professor of Community Medicine · International FAIMER Fellow.',
+    'MBBS, MD (Community Medicine), PhD, MBA (Healthcare Management). Dean (Students’ Welfare) · Professor of Community Medicine · International FAIMER Fellow.',
   affiliation: 'JSS Academy of Higher Education & Research, Mysuru',
 };
 

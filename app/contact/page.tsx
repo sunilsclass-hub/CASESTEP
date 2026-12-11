@@ -4,7 +4,7 @@ import { principalInvestigator, team, site } from '@/data/site';
 import { ContactForm } from '@/components/ContactForm';
 import { IconUsers, IconTarget, IconClock, IconGlobe } from '@/components/icons';
 
-const piCredentials = ['MBBS', 'MD (Community Medicine)', 'PhD', 'MBA (Healthcare Management)', 'Dean (Student’s Welfare)', 'International FAIMER Fellow'];
+const piCredentials = ['MBBS', 'MD (Community Medicine)', 'PhD', 'MBA (Healthcare Management)', 'Dean (Students’ Welfare)', 'International FAIMER Fellow'];
 
 const groupIcon: Record<string, React.ReactNode> = {
   'Co-Investigators': <IconTarget width={18} height={18} className="text-brand-600" />,
