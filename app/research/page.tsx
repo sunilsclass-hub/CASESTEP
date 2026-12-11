@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: { absolute: 'Research & Evaluation — CaseStep' },
   description:
-    'Study design, aims, participants, outcome measures, Kirkpatrick evaluation, logic model, ethics, limitations, and scale-up plan for the CaseStep FAIMER project.',
+    'Study design, aims, participants, outcome measures, Kirkpatrick evaluation, logic model, ethics, limitations, and scale-up plan for CaseStep, an independent academic platform for digital case-based learning in Community Medicine.',
   alternates: { canonical: '/research/' },
   openGraph: { url: '/research/' },
 };

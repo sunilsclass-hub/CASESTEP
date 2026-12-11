@@ -243,7 +243,7 @@ export default function HomePage() {
         <div className="container-page py-16">
           <h2 className="text-2xl font-bold">Built to be shown, not just used</h2>
           <p className="mt-2 max-w-2xl text-ink-600">
-            CaseStep is designed to withstand scrutiny from FAIMER mentors, curriculum reviewers,
+            CaseStep is designed to withstand scrutiny from medical educators, curriculum reviewers,
             and journal editors — not just to demo well.
           </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-3">

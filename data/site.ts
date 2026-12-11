@@ -63,11 +63,11 @@ export const team: TeamGroup[] = [
     ],
   },
   {
-    group: 'FAIMER Mentors / Advisors',
+    group: 'Mentors / Advisors',
     placeholderNote: 'To be added after institutional approval.',
     members: [
-      { name: 'FAIMER Faculty Mentor', role: 'Mentor / Advisor', placeholder: true },
-      { name: 'FAIMER Project Advisor', role: 'Mentor / Advisor', placeholder: true },
+      { name: 'Faculty Mentor', role: 'Mentor / Advisor', placeholder: true },
+      { name: 'Project Advisor', role: 'Mentor / Advisor', placeholder: true },
     ],
   },
   {

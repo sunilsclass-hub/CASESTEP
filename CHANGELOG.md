@@ -4,6 +4,36 @@ All notable changes to CaseStep are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/), and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.2] — 2026-12-11
+
+### FAIMER wording made time-proof
+
+The International FAIMER Fellowship ends in June 2027. Present-tense lines
+that framed CaseStep as an ongoing "FAIMER project" would read as out of
+date after that; they now use wording that is true before and after.
+Permanent provenance ("developed during the International FAIMER
+Fellowship"), the "International FAIMER Fellow" credential, the metadata
+keyword, and research-history items are unchanged.
+
+- Footer "Frameworks" list: "FAIMER Project Framework" → "Constructive
+  Alignment" (FAIMER is a fellowship, not an instructional-design
+  framework — matches the homepage list; constructive alignment is the
+  framework the About page already documents).
+- Homepage: "scrutiny from FAIMER mentors, curriculum reviewers, and
+  journal editors" → "scrutiny from medical educators, curriculum
+  reviewers, and journal editors".
+- About page: subtitle and meta description now say "an independent
+  academic platform, developed during an International FAIMER Fellowship";
+  sidebar card "FAIMER alignment" → "Fellowship context" (text now
+  "Developed during … draws on …"); section "FAIMER project logic" →
+  "Project logic", describing how the fellowship shaped the platform.
+- Contact page: subtitle and meta description no longer call it a
+  "FAIMER project"; team group "FAIMER Mentors / Advisors" → "Mentors /
+  Advisors" (placeholder cards "Faculty Mentor", "Project Advisor").
+- Research page meta description: "the CaseStep FAIMER project" →
+  "CaseStep, an independent academic platform for digital case-based
+  learning in Community Medicine".
+
 ## [1.12.1] — 2026-12-11
 
 ### Mobile sign-in fix and site audit

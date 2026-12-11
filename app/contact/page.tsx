@@ -9,7 +9,7 @@ const piCredentials = ['MBBS', 'MD (Community Medicine)', 'PhD', 'MBA (Healthcar
 const groupIcon: Record<string, React.ReactNode> = {
   'Co-Investigators': <IconTarget width={18} height={18} className="text-brand-600" />,
   'External Experts / Reviewers': <IconUsers width={18} height={18} className="text-brand-600" />,
-  'FAIMER Mentors / Advisors': <IconGlobe width={18} height={18} className="text-brand-600" />,
+  'Mentors / Advisors': <IconGlobe width={18} height={18} className="text-brand-600" />,
   'Technical Collaborators': <IconClock width={18} height={18} className="text-brand-600" />,
   'Student & Faculty Contributors': <IconUsers width={18} height={18} className="text-brand-600" />,
 };
@@ -17,7 +17,7 @@ const groupIcon: Record<string, React.ReactNode> = {
 export const metadata: Metadata = {
   title: 'Contact & Team',
   description:
-    'Meet the CaseStep project team led by Dr. D. Sunil Kumar, and get in touch about the FAIMER project on digital case-based learning in Community Medicine.',
+    'Meet the CaseStep project team led by Dr. D. Sunil Kumar, and get in touch about collaboration, faculty adoption, and research on digital case-based learning in Community Medicine.',
   alternates: { canonical: '/contact/' },
   openGraph: { url: '/contact/' },
 };
@@ -28,7 +28,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Contact & Team"
         title="The people behind CaseStep"
-        description="A collaborative FAIMER project bringing together Community Medicine faculty, medical educators, external experts, and technical collaborators."
+        description="An independent academic platform bringing together Community Medicine faculty, medical educators, external experts, and technical collaborators."
       />
 
       {/* Principal investigator */}

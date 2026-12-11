@@ -14,7 +14,7 @@ const faimerLogic = [
 export const metadata: Metadata = {
   title: { absolute: 'About CaseStep — Founder, Frameworks & Development Story' },
   description:
-    'Background, rationale, objectives and framework alignment of the CaseStep FAIMER project on digital case-based learning in Community Medicine.',
+    'Background, rationale, objectives and framework alignment of CaseStep, an independent academic platform for digital case-based learning in Community Medicine, developed during an International FAIMER Fellowship.',
   alternates: { canonical: '/about/' },
   openGraph: { url: '/about/' },
 };
@@ -98,7 +98,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About the Project"
         title="Integrating Digital Case-Based Learning to Enhance Clinical Reasoning in Community Medicine"
-        description="A FAIMER fellowship project that reimagines how MBBS students build applied clinical reasoning — connecting the individual patient to the health of the community."
+        description="An independent academic platform, developed during an International FAIMER Fellowship, that reimagines how MBBS students build applied clinical reasoning — connecting the individual patient to the health of the community."
       />
 
       {/* About CaseStep / Founder / How it was built / Scholarly context */}
@@ -209,10 +209,10 @@ export default function AboutPage() {
           <aside className="space-y-5">
             <div className="card p-5">
               <h3 className="flex items-center gap-2 font-bold">
-                <IconTarget width={18} height={18} className="text-brand-600" /> FAIMER alignment
+                <IconTarget width={18} height={18} className="text-brand-600" /> Fellowship context
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-ink-600">
-                Developed within the International FAIMER Fellowship, the project applies structured
+                Developed during the International FAIMER Fellowship, the project draws on structured
                 curriculum development, scholarly educational research, and a leadership-and-change
                 approach to a real institutional need — with mentorship and peer review built in.
               </p>
@@ -332,10 +332,10 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* FAIMER project logic */}
+      {/* Project logic (fellowship-shaped development pathway) */}
       <Section
-        title="FAIMER project logic"
-        description="How the fellowship structure translates into this platform, end to end."
+        title="Project logic"
+        description="How the FAIMER fellowship structure shaped this platform, from needs assessment to dissemination."
         className="border-t border-ink-200"
       >
         <ol className="grid gap-3 sm:grid-cols-5">
