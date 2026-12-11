@@ -34,6 +34,10 @@ keyword, and research-history items are unchanged.
   "CaseStep, an independent academic platform for digital case-based
   learning in Community Medicine".
 
+- **CI:** GitHub's `ubuntu-latest` runner moved to Ubuntu 26.04, where the
+  pinned Playwright 1.55 cannot install Chromium, so the E2E job failed
+  before running any tests. Both CI jobs are now pinned to `ubuntu-24.04`.
+
 ## [1.12.1] — 2026-12-11
 
 ### Mobile sign-in fix and site audit
