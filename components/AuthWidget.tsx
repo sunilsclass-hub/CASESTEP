@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useAuth } from '@/lib/auth';
 import { IconUsers, IconLock, IconRefresh, IconX, IconCheck } from './icons';
 
@@ -20,6 +21,17 @@ export function AuthWidget() {
   const [msgTone, setMsgTone] = useState<'error' | 'info'>('error');
   const [busy, setBusy] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  // At xl+ the panel is a dropdown aligned to the button's right edge.
+  const [anchorRight, setAnchorRight] = useState<number | null>(null);
+
+  // Close on Escape while the panel is open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
   function switchMode(next: 'in' | 'up' | 'reset') {
     setMode(next);
@@ -91,14 +103,42 @@ export function AuthWidget() {
 
   return (
     <div className="relative">
-      <button onClick={() => setOpen((v) => !v)} className="btn-secondary px-3 py-2 text-xs">
+      <button
+        ref={btnRef}
+        onClick={() => {
+          const r = btnRef.current?.getBoundingClientRect();
+          setAnchorRight(r && window.innerWidth >= 1280 ? Math.max(16, window.innerWidth - r.right) : null);
+          setOpen((v) => !v);
+        }}
+        className="btn-secondary px-3 py-2 text-xs"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+      >
         <IconUsers width={14} height={14} /> Sign in
       </button>
 
-      {open && (
+      {open &&
+        createPortal(
         <>
-          <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} aria-hidden />
-          <div className="absolute right-0 z-50 mt-2 w-72 rounded-xl border border-ink-200 bg-white p-4 shadow-cardhover">
+          {/*
+            Rendered into <body> via a portal: the sticky header uses backdrop-blur,
+            which makes it the containing block for `fixed` children, so an in-place
+            panel/overlay would be clipped to the header. Below xl (where the
+            collapsible menu is used) the panel is a centred sheet bounded to the
+            viewport; at xl+ it's a dropdown under the navbar's right edge.
+          */}
+          <div
+            className="fixed inset-0 z-[60] bg-ink-900/30 xl:bg-transparent"
+            onClick={() => setOpen(false)}
+            aria-hidden
+          />
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={mode === 'in' ? 'Sign in' : mode === 'up' ? 'Create account' : 'Reset password'}
+            style={anchorRight !== null ? { right: anchorRight } : undefined}
+            className="fixed inset-x-4 top-20 z-[61] mx-auto max-h-[calc(100dvh-6rem)] max-w-sm overflow-y-auto rounded-xl border border-ink-200 bg-white p-4 shadow-cardhover xl:inset-x-auto xl:right-6 xl:top-[4.5rem] xl:mx-0 xl:w-80"
+          >
             <div className="mb-3 flex items-center justify-between">
               <p className="flex items-center gap-1.5 text-sm font-semibold text-ink-800">
                 <IconLock width={14} height={14} className="text-brand-600" />
@@ -194,8 +234,9 @@ export function AuthWidget() {
               Signing in syncs your progress across devices. Your data is stored locally too.
             </p>
           </div>
-        </>
-      )}
+        </>,
+          document.body,
+        )}
     </div>
   );
 }

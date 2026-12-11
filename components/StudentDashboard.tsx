@@ -319,8 +319,8 @@ export function StudentDashboard() {
           </div>
           <PlaceholderNote>
             {/* FUTURE: replace with a charting library fed by DB analytics. */}
-            Chart placeholder — a richer time-series/skills radar can be wired here once results are
-            stored in a database.
+            A progress-over-time and skills-radar view will appear here once your results are
+            stored across sessions.
           </PlaceholderNote>
         </div>
 

@@ -34,7 +34,7 @@ export const principalInvestigator: TeamMember = {
   name: 'Dr. D. Sunil Kumar',
   role: 'Founder & Academic Lead',
   detail:
-    'MBBS, MD (Community Medicine), PhD, MBA (Healthcare Management). Dean (Student’s Welfare) · Professor of Community Medicine · International FAIMER Fellow.',
+    'MBBS, MD (Community Medicine), PhD, MBA (Healthcare Management). Dean (Students’ Welfare) · Professor of Community Medicine · International FAIMER Fellow.',
   affiliation: 'JSS Academy of Higher Education & Research, Mysuru',
 };
 
@@ -63,11 +63,11 @@ export const team: TeamGroup[] = [
     ],
   },
   {
-    group: 'FAIMER Mentors / Advisors',
+    group: 'Mentors / Advisors',
     placeholderNote: 'To be added after institutional approval.',
     members: [
-      { name: 'FAIMER Faculty Mentor', role: 'Mentor / Advisor', placeholder: true },
-      { name: 'FAIMER Project Advisor', role: 'Mentor / Advisor', placeholder: true },
+      { name: 'Faculty Mentor', role: 'Mentor / Advisor', placeholder: true },
+      { name: 'Project Advisor', role: 'Mentor / Advisor', placeholder: true },
     ],
   },
   {

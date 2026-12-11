@@ -56,7 +56,7 @@ export function FacultyDashboard() {
   return (
     <div className="container-page py-8">
       <DemoDataBanner title="Demo analytics">
-        Illustrative cohort analytics for FAIMER demonstration; real analytics will be generated
+        Illustrative cohort analytics for demonstration; real analytics will be generated
         after authenticated deployment and ethics-approved implementation.
       </DemoDataBanner>
 
@@ -117,7 +117,10 @@ export function FacultyDashboard() {
               </div>
             ))}
           </div>
-          <PlaceholderNote>Chart placeholder — box-plots of concordance can render here.</PlaceholderNote>
+          <PlaceholderNote>
+            Concordance distributions (box-plots per module) will appear here once real cohort
+            data is collected.
+          </PlaceholderNote>
         </div>
 
         {/* OSCE performance */}

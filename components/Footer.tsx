@@ -40,7 +40,7 @@ export function Footer() {
           <p className="text-sm font-semibold text-ink-900">Frameworks</p>
           <ul className="mt-3 space-y-2 text-sm text-ink-600">
             <li>NMC CBME Curriculum</li>
-            <li>FAIMER Project Framework</li>
+            <li>Constructive Alignment</li>
             <li>Kern’s 6-Step Model · ADDIE</li>
             <li>TPACK · Clinical Reasoning</li>
             <li>Script Concordance · OSCE/OSPE</li>

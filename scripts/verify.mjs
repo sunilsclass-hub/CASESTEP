@@ -3,13 +3,15 @@
 // asserting content, exercising interactivity, and recording console/page errors.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, existsSync } from 'node:fs';
 
 const BASE = 'http://localhost:4700';
 const SHOTS = 'docs/screenshots';
 mkdirSync(SHOTS, { recursive: true });
 
-const EXEC = '/opt/pw-browsers/chromium-1194/chrome-linux/chrome';
+// Use a pre-installed Chromium when one exists (CI/cloud sandboxes), otherwise
+// let Playwright use its own managed browser. Override with CHROMIUM_PATH.
+const EXEC = [process.env.CHROMIUM_PATH, '/opt/pw-browsers/chromium'].find((p) => p && existsSync(p));
 
 // Serve ./out
 const server = spawn('python3', ['-m', 'http.server', '4700', '--directory', 'out'], {
@@ -25,7 +27,7 @@ function ok(name, cond, detail = '') {
   results.push({ name, pass: !!cond, detail });
 }
 
-const browser = await chromium.launch({ executablePath: EXEC });
+const browser = await chromium.launch(EXEC ? { executablePath: EXEC } : {});
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const page = await ctx.newPage();
 page.on('console', (m) => {

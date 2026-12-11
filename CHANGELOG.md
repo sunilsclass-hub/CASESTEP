@@ -4,6 +4,78 @@ All notable changes to CaseStep are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/), and the project
 adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.2] — 2026-12-11
+
+### FAIMER wording made time-proof
+
+The International FAIMER Fellowship ends in June 2027. Present-tense lines
+that framed CaseStep as an ongoing "FAIMER project" would read as out of
+date after that; they now use wording that is true before and after.
+Permanent provenance ("developed during the International FAIMER
+Fellowship"), the "International FAIMER Fellow" credential, the metadata
+keyword, and research-history items are unchanged.
+
+- Footer "Frameworks" list: "FAIMER Project Framework" → "Constructive
+  Alignment" (FAIMER is a fellowship, not an instructional-design
+  framework — matches the homepage list; constructive alignment is the
+  framework the About page already documents).
+- Homepage: "scrutiny from FAIMER mentors, curriculum reviewers, and
+  journal editors" → "scrutiny from medical educators, curriculum
+  reviewers, and journal editors".
+- About page: subtitle and meta description now say "an independent
+  academic platform, developed during an International FAIMER Fellowship";
+  sidebar card "FAIMER alignment" → "Fellowship context" (text now
+  "Developed during … draws on …"); section "FAIMER project logic" →
+  "Project logic", describing how the fellowship shaped the platform.
+- Contact page: subtitle and meta description no longer call it a
+  "FAIMER project"; team group "FAIMER Mentors / Advisors" → "Mentors /
+  Advisors" (placeholder cards "Faculty Mentor", "Project Advisor").
+- Research page meta description: "the CaseStep FAIMER project" →
+  "CaseStep, an independent academic platform for digital case-based
+  learning in Community Medicine".
+
+- **CI:** GitHub's `ubuntu-latest` runner moved to Ubuntu 26.04, where the
+  pinned Playwright 1.55 cannot install Chromium, so the E2E job failed
+  before running any tests. Both CI jobs are now pinned to `ubuntu-24.04`.
+
+## [1.12.1] — 2026-12-11
+
+### Mobile sign-in fix and site audit
+
+- **Sign-in / sign-up panel went off-screen on phones (reported).**
+  `components/AuthWidget.tsx` positioned the panel `absolute right-0 w-72`
+  against the Sign-in button, which is centred in the mobile menu, so the
+  panel extended ~140px past the left edge. Also, the sticky header's
+  `backdrop-blur` makes it the containing block for `fixed` children, so the
+  click-away overlay was trapped inside the header. The panel now renders
+  into `<body>` via a portal: below `xl` (where the collapsible menu is used)
+  it's a centred sheet with 16px side gutters, bounded to the viewport height
+  (scrolls if needed) over a dimmed backdrop; at `xl+` it's a dropdown aligned
+  to the Sign-in button. Adds Escape-to-close, `role="dialog"`/`aria-modal`,
+  and `aria-expanded` on the trigger. Verified at 360px, 390px and 1440px.
+- **iOS input zoom.** Several forms (case-library filters, OSCE feedback,
+  expert review, contact, reset password, sign-in) used 14px text in fields;
+  iOS Safari auto-zooms on focus below 16px and doesn't zoom back. A scoped
+  rule in `app/globals.css` sets text fields/selects/textareas to 16px on
+  screens under 768px only; desktop typography is unchanged.
+- **OSCE videos.** The BP-measurement, antenatal danger-sign, and diabetic
+  foot-screening stations reuse the same reviewed videos already embedded in
+  the matching cases, replacing their "clinical video to follow institutional
+  approval" placeholders (`data/media.ts`, `osceVideos`). The growth-chart
+  OSPE station keeps its placeholder — no approved video exists for it yet.
+- **Copy.** Faculty dashboard banner no longer says "for FAIMER
+  demonstration" (consistent with the founder-led framing); the visible
+  "Chart placeholder — … can render here" developer notes on both dashboards
+  are reworded as plain "will appear once real data is collected" notes; the
+  Contact credential badge and `data/site.ts` now read "Students’ Welfare",
+  matching the rest of the site.
+- **Tooling.** `scripts/verify.mjs` hard-coded a Chromium build path that no
+  longer exists in this environment; it now uses `CHROMIUM_PATH` or the
+  pre-installed browser if present, else Playwright's own.
+- **Audit results (no change needed):** all 21 pages crawled at 390px — no
+  broken internal links or images, every image has `alt`, one `<h1>` per
+  page, no horizontal overflow at 360/390px, zero console errors.
+
 ## [1.12.0] — 2026-07-29
 
 ### Environmental/Occupational Health case: investigations-step image

@@ -122,8 +122,24 @@ export const caseVideos: Record<string, VideoPlaceholderSpec[]> = {
 };
 
 export const osceVideos: Record<string, VideoPlaceholderSpec> = {
-  'osce-bp': { title: 'BP measurement technique', objective: 'Model the full candidate walkthrough for this OSCE station.' },
-  'osce-anc': { title: 'Antenatal danger-sign counseling', objective: 'Model the full candidate walkthrough for this OSCE station.' },
+  // The three stations below reuse the same reviewed videos already embedded in
+  // the matching cases (Hypertension, Antenatal Care, Type 2 Diabetes).
+  'osce-bp': {
+    title: 'Correct BP measurement technique',
+    objective: 'Demonstrate patient positioning, cuff size selection, and auscultatory technique.',
+    youtubeId: 'nVnNm_3OJhA',
+    productionNote: 'AI-narrated educational video — for illustrative teaching purposes.',
+  },
+  'osce-anc': {
+    title: 'Antenatal counseling and danger signs',
+    objective: 'Demonstrate structured counseling on pregnancy danger signs at a routine ANC visit.',
+    youtubeId: 'VCZ41eeV8Hk',
+    productionNote: 'AI-narrated educational video — for illustrative teaching purposes.',
+  },
   'ospe-growth': { title: 'Growth chart interpretation', objective: 'Model plotting and interpreting a growth trajectory.' },
-  'osce-diabetes-foot': { title: 'Diabetic foot screening technique', objective: 'Model the full candidate walkthrough for this OSCE station.' },
+  'osce-diabetes-foot': {
+    title: 'How to perform diabetic foot screening',
+    objective: 'Demonstrate 10-g monofilament technique and visual inspection for foot-risk stratification.',
+    youtubeId: '31D3PFN16nc',
+  },
 };
